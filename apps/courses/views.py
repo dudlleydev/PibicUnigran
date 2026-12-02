@@ -1,5 +1,6 @@
 from django.db.models import Count, Q
-from django.views.generic import ListView
+from django.urls import reverse_lazy
+from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 from django.shortcuts import get_object_or_404
 
 from .models import Course, CurriculumMatrix, CurriculumMatriz
@@ -47,3 +48,23 @@ class CurriculumMatrizListView(ListView):
         context = super().get_context_data(**kwargs)
         context['course'] = self.course
         return context
+    
+
+class CourseCreateView(CreateView):
+    model = Course
+    fields = ['name', 'duration', 'coordinators']
+    template_name = 'courses/course_form.html'
+    success_url = reverse_lazy('courses:course_list')
+
+
+class CourseUpdateView(UpdateView):
+    model = Course
+    fields = ['name', 'duration', 'coordinators']
+    template_name = 'courses/course_form.html'
+    success_url = reverse_lazy('courses:course_list')
+
+
+class CourseDeleteView(DeleteView):
+    model = Course
+    template_name = 'courses/course_confirm_delete.html'
+    success_url = reverse_lazy('courses:course_list')

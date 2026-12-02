@@ -1,10 +1,10 @@
 from django.contrib import admin
-from apps.courses.models import Course, CurriculumMatrix, Semester, Subject
+from apps.courses.models import Course, CurriculumMatriz, Semester, Subject
 
 
 # Register your models here.
-class CurriculumMatrixInline(admin.TabularInline):
-    model = CurriculumMatrix
+class CurriculumMatrizInline(admin.TabularInline):
+    model = CurriculumMatriz
     extra = 0
 
 
@@ -21,10 +21,10 @@ class SubjectInline(admin.TabularInline):
 class CourseAdmin(admin.ModelAdmin):
     list_display = ['name', 'duration']
     search_fields = ['name']
-    inlines = [CurriculumMatrixInline]
+    inlines = [CurriculumMatrizInline]
 
 
-class CurriculumMatrixAdmin(admin.ModelAdmin):
+class CurriculumMatrizAdmin(admin.ModelAdmin):
     list_display = ['course', 'year']
     list_filter = ['course']
     search_fields = ['course__name']
@@ -44,6 +44,6 @@ class SubjectAdmin(admin.ModelAdmin):
 
 
 admin.site.register(Course, CourseAdmin)
-admin.site.register(CurriculumMatrix, CurriculumMatrixAdmin)
+admin.site.register(CurriculumMatriz, CurriculumMatrizAdmin)
 admin.site.register(Semester, SemesterAdmin)
 admin.site.register(Subject, SubjectAdmin)

@@ -3,7 +3,7 @@ from django.urls import reverse_lazy
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 from django.shortcuts import get_object_or_404
 
-from .models import Course, CurriculumMatrix, CurriculumMatriz
+from .models import Course, CurriculumMatrix
 
 
 class CourseListView(ListView):
@@ -30,9 +30,9 @@ class CourseListView(ListView):
         return context
 
 
-class CurriculumMatrizListView(ListView):
-    model = CurriculumMatriz
-    template_name = 'courses/curriculummatriz_list.html'
+class CurriculumMatrixListView(ListView):
+    model = CurriculumMatrix
+    template_name = 'courses/curriculummatrix_list.html'
     context_object_name = 'matrices'
 
     def get_queryset(self):

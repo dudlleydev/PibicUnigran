@@ -13,7 +13,7 @@ class Course(models.Model):
     def __str__(self):
         return self.name
 
-class CurriculumMatriz(models.Model):
+class CurriculumMatrix(models.Model):
     course = models.ForeignKey(Course, on_delete=models.CASCADE, verbose_name='Curso')
     year = models.IntegerField(verbose_name='Ano')
     
@@ -25,7 +25,7 @@ class CurriculumMatriz(models.Model):
         return f"{self.course.name} - {self.year}"
 
 class Semester(models.Model):
-    curriculum_matrix = models.ForeignKey(CurriculumMatriz, on_delete=models.CASCADE, verbose_name='Matriz Curricular')
+    curriculum_matrix = models.ForeignKey(CurriculumMatrix, on_delete=models.CASCADE, verbose_name='Matriz Curricular')
     semester_number = models.IntegerField(verbose_name='Número do Semestre')
     
     class Meta:
